@@ -1,0 +1,40 @@
+quant-flow — Third-Party Notices
+================================
+
+This repository is licensed under the MIT License (see LICENSE).
+
+Current state (QBA-03 bootstrap)
+--------------------------------
+services/flow-engine has ZERO runtime npm dependencies. It uses only Node.js
+built-ins (node:sqlite, node:crypto, node:test). No third-party source code is
+vendored or bundled in this commit.
+
+Planned upstreams (attribution recorded ahead of adoption)
+----------------------------------------------------------
+The components below are planned per DESIGN_BUSINESS_APPS.md §3 and OSS_CATALOG.md.
+Each must be pinned (image digest / exact semver) and recorded in UPSTREAM_PIN.md
+when it is actually introduced. Their full license texts will be added here at
+that time.
+
+1. Temporal Server, Temporal UI, Temporal TypeScript SDK
+   Upstream: https://github.com/temporalio/temporal
+   License:  MIT — Copyright (c) Temporal Technologies Inc.
+   Pattern:  SIDECAR (self-hosted only; Temporal Cloud is never used)
+   Ticket:   QBA-06
+
+2. @xyflow/react (xyflow)
+   Upstream: https://github.com/xyflow/xyflow
+   License:  MIT — Copyright (c) webkid GmbH
+   Pattern:  PINNED-LIB (canvas primitives only; no paid/pro example assets)
+   Ticket:   QBA-07
+
+Platform runtime (not distributed with this repo)
+-------------------------------------------------
+- Node.js — MIT License — https://github.com/nodejs/node
+- SQLite (embedded in Node.js via node:sqlite) — Public Domain — https://sqlite.org/copyright.html
+- PostgreSQL 16 (sidecar, production) — PostgreSQL License — https://www.postgresql.org/about/licence/
+
+Excluded by policy
+------------------
+No AGPL/GPL/LGPL/SSPL/BUSL/Commons-Clause code, and no ee/, enterprise/ or
+proprietary/ paths. Enforced by scripts/ci/guard.mjs in CI.

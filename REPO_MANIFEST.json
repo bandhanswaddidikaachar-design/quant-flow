@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "quant-flow",
+  "wave": "W1",
+  "ticket": "QBA-03",
+  "role": "QuantFlow — Standalone Durable Workflow Automation Engine: visual DAG validation, durable step execution (SQLite WAL dev / Postgres 16 prod), fail-closed Consent Sheet Gate for cross-app write/destructive actions (ADR-031)",
+  "domains": [
+    "flow.quantrinity.in"
+  ],
+  "domainsStatus": "proposed — pending owner approval (DESIGN_BUSINESS_APPS.md §4)",
+  "ports": {
+    "console": 3006,
+    "api": 8080,
+    "temporal-grpc": 7233,
+    "temporal-ui": 8081,
+    "postgres": 5435
+  },
+  "databases": [
+    "quant_flow"
+  ],
+  "natsPrefix": "quant.flow",
+  "mcpEndpoint": "/mcp",
+  "services": {
+    "flow-engine": {
+      "path": "services/flow-engine",
+      "runtime": "node>=24 (ESM, node:sqlite)",
+      "runtimeDependencies": [],
+      "schema": "services/flow-engine/db/001_flow_schema.sql"
+    }
+  },
+  "connectors": [
+    "QuantMail",
+    "QuantDrive",
+    "QuantWave",
+    "QuantGit",
+    "QuantPay"
+  ],
+  "upstreams": [
+    {
+      "repo": "temporalio/temporal",
+      "license": "MIT",
+      "pattern": "sidecar",
+      "status": "planned (QBA-06); not vendored in this repo yet"
+    },
+    {
+      "repo": "xyflow/xyflow",
+      "package": "@xyflow/react",
+      "license": "MIT",
+      "pattern": "pinned-lib",
+      "status": "planned (QBA-07); not installed in this repo yet"
+    }
+  ],
+  "licensePolicy": {
+    "allowed": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"],
+    "banned": ["AGPL", "GPL", "LGPL", "SSPL", "BUSL", "BSL", "Commons-Clause", "Elastic-2.0"],
+    "bannedPaths": ["ee/", "enterprise/", "proprietary/"]
+  },
+  "boundary": {
+    "adr": "ADR-031",
+    "mustNotLiveIn": "quant-platform",
+    "mayConsumeFromPlatform": ["@quant/id-client", "@quant/ui", "@quant/mcp-kit", "@quant/events"]
+  }
+}
